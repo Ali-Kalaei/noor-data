@@ -1,0 +1,23 @@
+# Keeps the Noor TV app's data current. Weekly it fetches only what the current year is still missing:
+#   1 January      -> salat timings (1god.org)           1 Farvardin (~21 March) -> Iranian events (time.ir)
+# The weekly check also commits data/checked.json, which stops GitHub disabling scheduled runs after 60 quiet days.
+name: update-data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tests/update-data.test.js
+      - run: node tools/update-data.js auto
+      - name: Commit changes
+        if: always()
+        run: |
+          git config user.name "noor-bot" && git config user.email "noor-bot@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || git commit -m "chore: refresh data" && git push)
