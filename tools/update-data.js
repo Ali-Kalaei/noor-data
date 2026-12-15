@@ -110,7 +110,8 @@ function checkEvents(list) {
 }
 // "alt" brackets name a Hijri or Gregorian date; Hijri ones are kept so the app can match them.
 const HIJRI = ['محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاول', 'جمادی الثانی', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذی القعده', 'ذی الحجه'];
-const flat = s => s.replace(/[\u200c\s]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+// time.ir spells some months differently (ذوالقعده / جمادی الثانیه), so names are compared in a normalised form.
+const flat = s => s.replace(/[\u200c\s]/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/^ذی/, 'ذو').replace(/ه$/, '');
 function hijriOf(alt) {
   const m = /^(\d+)\s+(.+)$/.exec(digits(alt));
   const i = m ? HIJRI.findIndex(h => flat(h) === flat(m[2])) : -1;

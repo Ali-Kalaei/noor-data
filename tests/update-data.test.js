@@ -10,6 +10,7 @@ assert.throws(() => U.checkMonth([[1, 9, 8, 7, 6, 5, 4]], 2026, 2), /rows|increa
 assert.throws(() => U.parseMonth('<html>blocked</html>'), /no timetable/);          // block page is never accepted
 assert.strictEqual(U.hijriOf('۱۳ رجب'), '7-13'); assert.strictEqual(U.hijriOf('March 21'), null);
 assert.strictEqual(U.hijriOf('۱ شوال'), '10-1');
+assert.strictEqual(U.hijriOf('۱۰ ذوالحجه'), '12-10'); assert.strictEqual(U.hijriOf('۳ جمادی الثانیه'), '6-3'); assert.strictEqual(U.hijriOf('۱ ذوالقعده'), '11-1');
 assert.strictEqual(U.jalaliToIso(1405)['1-1'], '2026-03-21'); assert.strictEqual(U.jalaliToIso(1405)['12-29'], '2027-03-20');
 const ev = (d, m, t, extra = '') => '<div class="x_root"><span class="x_root__date ' + extra + '">' + d + '<!-- --> <!-- -->' + m + '</span><span class="x__event ' + extra + '"><span class="y_title   ">' + t + '</span></span></div>';
 const page = '<h2 class="a">مناسبت‌های ماه فروردین</h2>' + ev(1, 'فروردین', 'جشن نوروز', 'holiday') + ev(3, 'فروردین', 'روز تست') + '<h2 class="a">مناسبت‌های ماه اسفند</h2>' + ev(5, 'اسفند', 'روز دیگر');
