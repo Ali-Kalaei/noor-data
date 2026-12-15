@@ -1,11 +1,11 @@
-# Keeps the Noor TV app's data current. Weekly it fetches only what the current year is still missing:
+# Keeps the Noor TV app's data current. Daily it fetches only what the current year is still missing:
 #   1 January      -> salat timings (1god.org)           1 Farvardin (~21 March) -> Iranian events (time.ir)
-# The weekly check also commits data/checked.json, which stops GitHub disabling scheduled runs after 60 quiet days.
+# The daily check also commits data/checked.json, which stops GitHub disabling scheduled runs after 60 quiet days.
 name: update-data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * 1'
+    - cron: '17 6 * * *'   # daily: cheap when nothing is missing; retries every day until the mosque / time.ir publish
 jobs:
   update:
     runs-on: ubuntu-latest
