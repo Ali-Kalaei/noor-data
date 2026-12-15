@@ -16,4 +16,7 @@ const page = '<h2 class="a">مناسبت‌های ماه فروردین</h2>' + 
 const list = U.parseEvents(page, 1405);
 assert.deepStrictEqual(list.map(e => [e.date, e.holiday]), [['2026-03-21', true], ['2026-03-23', false], ['2027-02-24', false]]);
 assert.throws(() => U.checkEvents(list), /only 3/);                                  // a stub page is never accepted
+const y1 = { '01-01': [1, 2, 3, 4, 5, 6] }, y2 = { '01-01': [1, 2, 3, 4, 5, 7] };
+assert(U.isStale(y1, JSON.parse(JSON.stringify(y1))));               // same table as last year: not accepted
+assert(!U.isStale(y1, y2)); assert(!U.isStale(undefined, y2));       // a changed table, or no prior year, is accepted
 console.log('PASS update-data');
